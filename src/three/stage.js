@@ -22,13 +22,15 @@ export function createStage(host, { fov = 35, className = 'scene3d', onFrame, fr
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.01, 100);
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x8090b0, 1.4);
-  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  // Luz de três pontos: principal suave, preenchimento frio e contraluz azul para recortar a silhueta.
+  const key = new THREE.DirectionalLight(0xffffff, 2.0);
   key.position.set(3, 5, 4);
-  const rim = new THREE.DirectionalLight(0x9cc2ff, 1.4);
-  rim.position.set(-4, 2, -3);
-  scene.add(hemi, key, rim);
+  const fill = new THREE.HemisphereLight(0xdfe8ff, 0x1a2236, 0.55);
+  const rim = new THREE.DirectionalLight(0x8fb8ff, 2.2);
+  rim.position.set(-3.5, 2.5, -3);
+  scene.add(key, fill, rim);
 
+  const base = new THREE.Vector3();
   const resize = () => {
     const w = host.clientWidth || 1;
     const h = host.clientHeight || 1;
@@ -41,7 +43,8 @@ export function createStage(host, { fov = 35, className = 'scene3d', onFrame, fr
       const k = Math.max(1, framing.aspect / camera.aspect);
       const [tx, ty, tz] = framing.target;
       const [px, py, pz] = framing.position;
-      camera.position.set(tx + (px - tx) * k, ty + (py - ty) * k, tz + (pz - tz) * k);
+      base.set(tx + (px - tx) * k, ty + (py - ty) * k, tz + (pz - tz) * k);
+      camera.position.copy(base);
       camera.lookAt(tx, ty, tz);
     }
   };
@@ -73,7 +76,7 @@ export function createStage(host, { fov = 35, className = 'scene3d', onFrame, fr
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }, { rootMargin: '120px' }).observe(host);
   document.addEventListener('visibilitychange', start);
 
-  return { THREE, renderer, scene, camera, start, draw };
+  return { THREE, renderer, scene, camera, start, draw, base, lights: { key, fill, rim } };
 }
 
 /** Suaviza um valor em direção ao alvo, independente da taxa de quadros. */

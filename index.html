@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Arthur Nunes Freitas — Desenvolvo sites, sistemas e automações</title>
   <meta name="description" content="Portfólio de Arthur Nunes Freitas, estudante do COTEMIG em Belo Horizonte. Projetos de software, web, automação e redes.">
@@ -27,8 +27,10 @@
   <link rel="stylesheet" href="styles/cta.css">
   <link rel="stylesheet" href="styles/footer.css">
   <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="assets/build/tw.css">
   <script src="src/boot.js"></script>
   <script type="module" src="src/main.js"></script>
+  <script type="module" src="assets/build/islands.js"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -87,8 +89,8 @@
 
       <canvas class="fluid" data-fluid aria-hidden="true"></canvas>
 
-      <div class="hero__art" data-orb3d>
-        <canvas class="pixel-orb" data-pixel-orb aria-hidden="true"></canvas>
+      <div class="hero__art">
+        <div class="hero__hello" data-hello></div>
       </div>
 
       <div class="hero__pitch">
@@ -134,13 +136,11 @@
         <a class="works__all" href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github>Ver todos no GitHub →</a>
         <p class="works__count" aria-hidden="true"><span data-works-current>1</span> — <span data-works-total>1</span></p>
       </div>
-      <div class="works__stage" data-works-stage tabindex="0" aria-label="Projetos. Arraste, deslize ou use as setas para navegar.">
-        <h3 class="works__title" data-works-title aria-live="polite"></h3>
-        <div class="works__track" data-works-track></div>
-        <button class="works__arrow works__arrow--prev" type="button" data-works-prev aria-label="Projeto anterior">←</button>
-        <button class="works__arrow works__arrow--next" type="button" data-works-next aria-label="Próximo projeto">→</button>
+      <div class="works__stage">
+        <h3 class="works__title" data-works-title aria-hidden="true"></h3>
+        <div class="works__carousel" data-works-carousel></div>
       </div>
-      <p class="visually-hidden">Arraste, deslize ou use as setas do teclado para navegar entre os projetos.</p>
+      <p class="visually-hidden">Use as setas do teclado, os pontos ou clique nos cartões para navegar entre os projetos.</p>
       <div class="works__info" data-works-info></div>
       <noscript><p class="noscript">Ative o JavaScript para ver os projetos ou acesse <a href="https://github.com/ANun3s">github.com/ANun3s</a>.</p></noscript>
     </section>

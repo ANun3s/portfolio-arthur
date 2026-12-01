@@ -31,9 +31,24 @@ Em `conteudo.js`, `codigoPrivado: true` mostra o selo “Código privado” e oc
 - `src/header.js`, `reveal.js`, `split-text.js`, `fit-text.js`, `preview.js`, `works-counter.js`: navegação e animações.
 - `scripts/check.mjs`: validação usada por `npm run check` / `npm run build`.
 
+## Componentes React (padrão shadcn)
+
+O site continua estático; dois componentes React rodam como "ilhas" empacotadas por esbuild:
+
+- `components/ui/neon-hello.tsx`: o "hello" em neon da abertura (cores do site em `src/react/site-theme.ts`).
+- `components/ui/perspective-carousel.tsx`: o carrossel em perspectiva dos projetos.
+- `components/demos/neon-hello-demo.tsx`: exemplo de uso do componente.
+- `lib/utils.ts`: `cn()` (clsx + tailwind-merge), como no shadcn.
+- `src/react/islands.tsx`: monta as ilhas em `[data-hello]` e `[data-works-carousel]`.
+- `styles/tailwind.css`: Tailwind 4 só com tema e utilitários (sem o reset), gerado em `assets/build/tw.css`.
+
+Por que `components/ui`: é o caminho padrão do shadcn (alias `@/components/ui`, definido em `tsconfig.json`). Componentes copiados de catálogos que seguem esse padrão funcionam sem ajustar imports.
+
+Depois de alterar qualquer arquivo em `components/`, `src/react/`, `src/three/` ou `styles/tailwind.css`, rode `npm ci` (uma vez) e `npm run build`. Os arquivos gerados em `assets/build/` são versionados para o GitHub Pages servir sem etapa de build.
+
 ## 3D, líquido e rolagem
 
-- `src/three/`: cenas em Three.js (esfera de pixels 3D da abertura, mão com rastreamento + MacBook, scanner com boneco e iPhone). São empacotadas por `npm run build` em `assets/build/scenes.js` (arquivo gerado e versionado, para o GitHub Pages servir sem etapa de build). Depois de editar `src/three/`, rode `npm run build` (requer `three` e `esbuild` em `node_modules`).
+- `src/three/`: cenas em Three.js com luz de estúdio (`kit.js`): mão de manequim com os 21 pontos de rastreamento diante do MacBook, e scanner com manequim, iPhone e prévia ao vivo na tela do MacBook. São empacotadas por `npm run build` em `assets/build/scenes.js` (arquivo gerado e versionado, para o GitHub Pages servir sem etapa de build). Depois de editar `src/three/`, rode `npm run build` (requer `three` e `esbuild` em `node_modules`).
 - `assets/models/macbook.glb`: modelo próprio do projeto MacBook Neo 3D; a tela recebe a animação do cursor.
 - `src/fluid.js`: efeito líquido da abertura (WebGL2), ativado pelo mouse.
 - `src/smooth-scroll.js`: rolagem suave com atraso (Lenis, MIT, em `src/vendor/`) e blur leve proporcional à velocidade.

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Núcleo Hardware">
+  <defs>
+    <pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><rect x="14" y="14" width="8" height="8" rx="1.5" fill="#1f5fd6" opacity=".22"/></pattern>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f9"/><stop offset="1" stop-color="#dbe7ff"/></linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#b)"/>
+  <rect width="900" height="1200" fill="url(#g)"/>
+  <g transform="translate(450 520)" fill="none" stroke="#1f5fd6" stroke-width="6">
+    <rect x="-150" y="-150" width="300" height="300" rx="28" fill="#ffffff"/>
+    <rect x="-80" y="-80" width="160" height="160" rx="14" fill="#1f5fd6" stroke="none"/>
+    <path d="M-110 -190v40M-40 -190v40M40 -190v40M110 -190v40M-110 150v40M-40 150v40M40 150v40M110 150v40M-190 -110h40M-190 -40h40M-190 40h40M-190 110h40M150 -110h40M150 -40h40M150 40h40M150 110h40" stroke-linecap="round"/>
+  </g>
+  <text x="450" y="900" text-anchor="middle" font-family="Geist, Helvetica, Arial, sans-serif" font-size="78" font-weight="600" fill="#0a0a0a" letter-spacing="-3">Núcleo Hardware</text>
+  <text x="450" y="960" text-anchor="middle" font-family="Geist Mono, Menlo, monospace" font-size="28" fill="#4a5160" letter-spacing="2">PEÇAS E PERIFÉRICOS</text>
+</svg>

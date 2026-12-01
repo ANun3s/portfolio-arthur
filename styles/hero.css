@@ -23,17 +23,20 @@
 .hero__badge { display: grid; justify-items: center; gap: 0.15rem; }
 .hero__badge svg, .footer__badges svg { width: 34px; height: 34px; margin-bottom: 0.5rem; fill: none; stroke: var(--accent); stroke-width: 1.4; }
 
-.hero__art { position: relative; display: grid; place-items: center; align-self: stretch; min-height: min(56svh, 560px); }
+.hero__art { position: relative; display: grid; place-items: center; align-self: stretch; min-height: min(52svh, 520px); }
 .pixel-orb { width: min(100%, 470px, 50svh); aspect-ratio: 1; image-rendering: pixelated; transition: opacity 600ms var(--ease-out); }
 
-.hero__art > canvas.orb3d { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
-.hero__art.is-3d .pixel-orb { opacity: 0; transition: opacity 600ms var(--ease-out); }
-.hero__art .orb3d { opacity: 0; transition: opacity 900ms var(--ease-out); }
-.hero__art.is-3d .orb3d { opacity: 1; }
+.hero__hello {
+  position: relative; width: min(100%, 680px); aspect-ratio: 16 / 9;
+  border-radius: 22px; overflow: hidden; isolation: isolate;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 40px 80px -32px rgba(10, 30, 80, 0.45), 0 12px 24px -12px rgba(10, 20, 40, 0.25);
+  background: #000;
+}
 
 .fluid {
   position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
-  pointer-events: none; opacity: 0.9;
+  pointer-events: none; opacity: 0.85;
+  filter: blur(14px) saturate(1.1); /* bordas macias, como água vista através de vidro fosco */
 }
 
 .hero__pitch { display: grid; gap: 1.75rem; justify-items: start; align-self: center; }
@@ -58,8 +61,8 @@
     row-gap: 1.25rem;
     padding-top: calc(var(--header-h) + 0.5rem);
   }
-  .hero__art { grid-column: 1 / -1; grid-row: 1; justify-items: start; min-height: 30svh; }
-  .pixel-orb { width: min(56vw, 24svh); }
+  .hero__art { grid-column: 1 / -1; grid-row: 1; min-height: 0; }
+  .hero__hello { width: 100%; border-radius: 16px; }
   .hero__badges { grid-column: 1 / -1; grid-row: 5; padding-bottom: 1.5rem; grid-template-columns: auto auto; justify-content: start; gap: 1.5rem; justify-items: start; text-align: left; }
   .hero__badge { justify-items: start; }
   .hero__badge svg { width: 26px; height: 26px; }

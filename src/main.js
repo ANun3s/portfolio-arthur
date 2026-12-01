@@ -6,7 +6,8 @@ import { initFitText } from './fit-text.js';
 import { initReveal } from './reveal.js';
 import { initHeader } from './header.js';
 import { initPixelOrb } from './pixel-orb.js';
-import { buildSlides, initWorksCarousel } from './works-carousel.js';
+import { initWorksInfo } from './works-carousel.js';
+import { buildSlides } from './works-slides.js';
 import { initServices } from './services.js';
 import { initClock } from './clock.js';
 import { initFluid } from './fluid.js';
@@ -37,7 +38,7 @@ function safely(name, fn) {
 }
 
 safely('conteúdo', () => { applyProfileLinks(); renderContent(conteudo); });
-safely('carrossel', () => initWorksCarousel(buildSlides(destaques, outros)));
+safely('projetos', () => initWorksInfo(buildSlides(destaques, outros)));
 safely('títulos', () => { splitTitles(); initFitText('.hero__name, .process__title'); });
 safely('cabeçalho', initHeader);
 safely('revelação', initReveal);

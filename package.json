@@ -1,16 +1,29 @@
 {
   "name": "arthur-nunes-freitas-portfolio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "Portfólio de Arthur Nunes Freitas. Site estático em HTML, CSS e JavaScript, compatível com o GitHub Pages.",
   "scripts": {
     "dev": "python3 scripts/serve.py 4188",
     "check": "node scripts/check.mjs",
-    "build": "esbuild src/three/index.js --bundle --minify --format=esm --target=es2020 --outfile=assets/build/scenes.js --legal-comments=linked && node scripts/check.mjs"
+    "build:css": "tailwindcss -i styles/tailwind.css -o assets/build/tw.css --minify",
+    "build:islands": "esbuild src/react/islands.tsx --bundle --minify --format=esm --target=es2020 --jsx=automatic --tsconfig=tsconfig.json --define:process.env.NODE_ENV=\\\"production\\\" --outfile=assets/build/islands.js --legal-comments=linked",
+    "build:3d": "esbuild src/three/index.js --bundle --minify --format=esm --target=es2020 --outfile=assets/build/scenes.js --legal-comments=linked",
+    "build": "npm run build:css && npm run build:islands && npm run build:3d && node scripts/check.mjs"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
     "esbuild": "0.28.2",
+    "tailwindcss": "4.3.5",
     "three": "0.186.1"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "framer-motion": "14.14.0",
+    "lucide-react": "1.84.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwind-merge": "3.7.2"
   }
 }

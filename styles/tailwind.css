@@ -1,0 +1,9 @@
+/* Tailwind só com tema e utilitários (sem o reset "preflight"), para não alterar o restante do site.
+   Gerado em assets/build/tw.css por `npm run build`. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components";
+@source "../src/react";
+/* "dark:" só com a classe .dark (o site é claro), nunca pela preferência do sistema. */
+@custom-variant dark (&:where(.dark, .dark *));

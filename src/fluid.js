@@ -7,11 +7,14 @@ const SIM_RES = 128;
 const DYE_RES = 512;
 const PRESSURE_ITERATIONS = 12;
 const IDLE_STOP_MS = 5000;
-const CURL = 22;
-const DYE_FADE = 0.9;
-const VELOCITY_FADE = 0.35;
-const SPLAT_RADIUS = 0.0022;
-const COLORS = [[0.12, 0.37, 0.84], [0.36, 0.61, 1.0], [0.05, 0.16, 0.42], [0.55, 0.75, 1.0]];
+// Ajuste "clean": tinta clara, pouco redemoinho, manchas largas que se dissipam rápido.
+const CURL = 5;
+const DYE_FADE = 1.5;
+const VELOCITY_FADE = 0.6;
+const SPLAT_RADIUS = 0.0045;
+const SPLAT_FORCE = 3200;
+const DYE_STRENGTH = 0.13;
+const COLORS = [[0.42, 0.62, 1.0], [0.58, 0.74, 1.0], [0.3, 0.52, 0.98], [0.72, 0.84, 1.0]];
 
 const VERT = `#version 300 es
 in vec2 aPos; out vec2 vUv, vL, vR, vT, vB; uniform vec2 texel;
@@ -39,7 +42,7 @@ const FRAG = {
       o=vec4(v,0.,1.); }`,
   scale: `${HEAD}uniform sampler2D uTexture; uniform float value; void main(){ o=value*texture(uTexture,vUv); }`,
   display: `${HEAD}uniform sampler2D uTexture;
-    void main(){ vec3 c=texture(uTexture,vUv).rgb; float a=clamp(max(c.r,max(c.g,c.b))*1.15,0.,.85); o=vec4(min(c,vec3(a)),a); }`,
+    void main(){ vec3 c=texture(uTexture,vUv).rgb; float a=clamp(max(c.r,max(c.g,c.b))*1.1,0.,.42); o=vec4(min(c,vec3(a)),a); }`,
 };
 
 function compile(gl, type, source) {
@@ -202,8 +205,8 @@ export function initFluid(canvas, area) {
     const x = (event.clientX - rect.left) / rect.width;
     const y = 1 - (event.clientY - rect.top) / rect.height;
     if (x < 0 || x > 1 || y < 0 || y > 1) return;
-    pointer.dx = (x - pointer.x) * 5200;
-    pointer.dy = (y - pointer.y) * 5200 * (rect.height / rect.width);
+    pointer.dx = (x - pointer.x) * SPLAT_FORCE;
+    pointer.dy = (y - pointer.y) * SPLAT_FORCE * (rect.height / rect.width);
     pointer.x = x; pointer.y = y;
     pointer.moved = Math.abs(pointer.dx) + Math.abs(pointer.dy) > 0.5;
     lastInput = performance.now();
@@ -219,7 +222,7 @@ export function initFluid(canvas, area) {
     if (canvas.width !== Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 1.5))) { resize(); allocate(); }
     colorTimer += dt;
     if (colorTimer > 1.4) { colorTimer = 0; pointer.color = COLORS[Math.floor(Math.random() * COLORS.length)]; }
-    if (pointer.moved) { splat(pointer.x, pointer.y, pointer.dx, pointer.dy, pointer.color.map((c) => c * 0.32)); pointer.moved = false; }
+    if (pointer.moved) { splat(pointer.x, pointer.y, pointer.dx, pointer.dy, pointer.color.map((c) => c * DYE_STRENGTH)); pointer.moved = false; }
     step(dt);
     render();
     const idle = now - lastInput > IDLE_STOP_MS; // a tinta já se dissipou: para até o próximo movimento

@@ -22,18 +22,13 @@ function mount(host, fn) {
 
 export function initScenes() {
   if (!hasWebGL()) return;
-  const orbHost = document.querySelector('[data-orb3d]');
-  if (orbHost) {
-    const go = () => mount(orbHost, (m) => m.mountOrb(orbHost));
-    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 400);
-  }
   const panels = document.querySelectorAll('[data-scene]');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       io.unobserve(entry.target);
       const host = entry.target;
-      if (host.dataset.scene === 'scanner') mount(host, (m) => m.mountScanner(host));
+      if (host.dataset.scene === 'scanner') mount(host, (m) => m.mountScanner(host, MACBOOK));
       if (host.dataset.scene === 'maos') mount(host, (m) => m.mountHand(host, MACBOOK));
     });
   }, { rootMargin: '800px 0px' });
