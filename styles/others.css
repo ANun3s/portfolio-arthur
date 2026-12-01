@@ -1,0 +1,45 @@
+/* Outros projetos: lista tipográfica com prévia que acompanha o ponteiro. */
+.others { position: relative; padding: calc(var(--space-section) * 0.6) var(--gutter) var(--space-section); }
+.others__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.others__title { font-size: var(--text-h2); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
+.others__intro { max-width: 30ch; font-size: var(--text-lead); font-weight: 200; line-height: 1.15; letter-spacing: -0.03em; color: var(--text-muted); }
+
+.others__list { border-top: 1px solid var(--line); }
+.other { border-bottom: 1px solid var(--line); }
+.other__link {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; align-items: center; gap: var(--gutter);
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0;
+  transition: color var(--dur-fast) ease;
+}
+.other__name {
+  font-size: var(--text-h3); font-weight: 300; letter-spacing: -0.05em; line-height: 1;
+  transition: transform var(--dur) var(--ease-out), color var(--dur-fast) ease;
+}
+.other__desc { color: var(--text-muted); font-size: var(--text-sm); max-width: 44ch; }
+.other__meta { display: grid; justify-items: end; gap: 0.35rem; color: var(--text-dim); text-align: right; }
+.other__arrow { font-size: 1.5rem; color: var(--accent); transition: transform var(--dur) var(--ease-out); }
+.other__thumb { display: none; }
+@media (hover: hover) {
+  .other__link:hover .other__name { color: var(--accent); transform: translateX(0.5rem); font-weight: 500; }
+  .other__link:hover .other__arrow { transform: translate(4px, -4px); }
+}
+
+.others__preview {
+  position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none;
+  width: 340px; aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  opacity: 0; transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(0.92) rotate(-3deg);
+  transition: opacity 250ms ease, transform 500ms var(--ease-out);
+}
+.others__preview.is-visible { opacity: 1; transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(1) rotate(-3deg); }
+.others__preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+@media (max-width: 860px), (hover: none) {
+  .others__head { flex-direction: column; align-items: start; }
+  .other__link { grid-template-columns: 1fr auto; row-gap: 0.75rem; }
+  .other__desc { grid-column: 1 / -1; grid-row: 3; }
+  .other__thumb { display: block; grid-column: 1 / -1; grid-row: 2; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .other__thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .others__preview { display: none; }
+}

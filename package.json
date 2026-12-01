@@ -1,15 +1,12 @@
 {
-  "name": "portfolio-arthur-nunes",
+  "name": "arthur-nunes-freitas-portfolio",
+  "version": "2.0.0",
   "private": true,
-  "version": "1.0.0",
   "type": "module",
+  "description": "Portfólio de Arthur Nunes Freitas. Site estático em HTML, CSS e JavaScript, compatível com o GitHub Pages.",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "rollup": "4.63.1",
-    "vite": "^7.1.3"
+    "dev": "python3 -m http.server 4188 --bind 127.0.0.1",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/check.mjs"
   }
 }

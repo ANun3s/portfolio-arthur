@@ -1,0 +1,81 @@
+/* Projetos em destaque. O primeiro (ClinicOS) recebe a maior área visual. */
+.works { padding: var(--space-section) 0 calc(var(--space-section) * 0.5); }
+.works__list { display: grid; gap: clamp(6rem, 12vw, 11rem); }
+
+.work { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.work__title {
+  padding: 0 var(--gutter);
+  font-size: var(--text-project); font-weight: 500; line-height: 0.88; letter-spacing: -0.055em;
+  color: var(--accent);
+}
+.work__title a { display: inline-block; }
+
+.work__media { position: relative; padding: 0 var(--gutter); }
+.work__frame {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+}
+.work__frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.work__frame--browser { padding-top: 28px; }
+.work__frame--browser::before {
+  content: ""; position: absolute; top: 10px; left: 14px; width: 42px; height: 8px;
+  background: radial-gradient(circle 4px at 4px 4px, var(--line-strong) 98%, transparent) 0 0 / 17px 8px repeat-x;
+}
+
+/* Composição em camadas do ClinicOS */
+.work--feature .work__media {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end;
+  padding: clamp(1rem, 3vw, 3rem) var(--gutter);
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 10%, rgba(106, 169, 255, 0.18), transparent 70%),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.work--feature .work__frame--main { grid-column: 1 / span 10; grid-row: 1; z-index: 1; }
+.work--feature .work__frame--side { grid-column: 8 / span 5; grid-row: 1; align-self: start; margin-top: -8%; opacity: 0.9; }
+.work--feature .work__frame--side img { aspect-ratio: 3 / 2; }
+.work--feature .work__frame--phone {
+  grid-column: 10 / span 3; grid-row: 1; z-index: 2; align-self: end; margin-bottom: -6%;
+  border-radius: 26px; border: 6px solid #0f1a33; justify-self: end; width: 100%; max-width: 240px;
+}
+.work--feature .work__frame--phone img { aspect-ratio: 390 / 760; }
+
+.work__info {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--gutter); padding: 0 var(--gutter); align-items: start;
+}
+.work__category { color: var(--text-muted); }
+.work__status { margin-top: 0.5rem; color: var(--accent); }
+.work__summary { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 300; line-height: 1.3; letter-spacing: -0.02em; }
+.work__details { margin-top: 1.25rem; display: grid; gap: 0.5rem; color: var(--text-muted); font-size: var(--text-sm); }
+.work__details li { padding-left: 1.25rem; position: relative; }
+.work__details li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 1px; background: var(--accent); }
+.work__notice { margin-top: 1rem; color: var(--text-dim); font-size: 0.8125rem; }
+
+.work__side { display: grid; gap: 1.25rem; justify-items: start; }
+.work__stack { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.work__stack li {
+  padding: 0.3rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 999px;
+  font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted);
+}
+.work__links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.badge-private {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 0.75rem; border-radius: var(--radius);
+  background: var(--surface-2); color: var(--text); border: 1px dashed var(--line-strong);
+}
+.badge-private::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+
+@media (max-width: 860px) {
+  .work__info { grid-template-columns: 1fr; gap: 1.25rem; }
+  .work--feature .work__media { display: block; position: relative; padding-top: 1.25rem; padding-bottom: 4.5rem; }
+  .work--feature .work__frame--side { display: none; }
+  .work--feature .work__frame--phone {
+    position: absolute; right: var(--gutter); bottom: 1.25rem; width: 34%; max-width: 150px; margin: 0;
+    border-width: 4px; border-radius: 18px;
+  }
+  .work__frame img { aspect-ratio: 4 / 3; }
+}

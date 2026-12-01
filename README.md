@@ -1,24 +1,44 @@
-# Portfólio — Arthur Nunes Freitas
+# Arthur Nunes Freitas — portfólio
 
-Portfólio pessoal desenvolvido com HTML, CSS e JavaScript, usando Vite para desenvolvimento local.
+Site estático em HTML, CSS e JavaScript (módulos nativos, sem etapa de empacotamento). Funciona no GitHub Pages sem configuração.
 
-## Principais recursos
+## Rodar localmente
 
-- Design editorial técnico e identidade visual `ANF-HW`;
-- Layout responsivo para desktop, tablet e celular;
-- Animações de entrada, marquee, indicadores de status e microinterações;
-- Navegação ativa e menu móvel acessível;
-- Preferência de movimento reduzido respeitada;
-- Cards de projeto expansíveis e metadados para compartilhamento.
+```sh
+npm run dev      # http://127.0.0.1:4188
+npm run check    # valida sintaxe, arquivos referenciados e conteúdo
+```
 
-## Rodar no VS Code
+## Onde editar
 
-1. Abra esta pasta no VS Code.
-2. Abra o terminal integrado.
-3. Execute `pnpm install` (ou `npm install`).
-4. Execute `pnpm dev` (ou `npm run dev`).
-5. Abra o endereço exibido no terminal, normalmente `http://localhost:5173`.
+| O quê | Arquivo |
+|---|---|
+| Projetos em destaque, outros projetos, projetos futuros, GitHub e e-mail | `src/data/conteudo.js` |
+| Abertura, apresentação, sobre e contato | `index.html` |
+| Cores, fontes, espaçamentos e tempos de animação | `styles/tokens.css` |
+| Imagens dos projetos | `assets/projects/` |
 
-## Criar a versão de produção
+Em `conteudo.js`, `codigoPrivado: true` mostra o selo “Código privado” e oculta o link do repositório (usado no ClinicOS). Deixe `site` ou `repositorio` vazio para omitir o botão.
 
-Execute `pnpm build` ou `npm run build`. Os arquivos finais serão gerados na pasta `dist`.
+## Estrutura
+
+- `index.html`: estrutura e textos fixos.
+- `styles/`: um arquivo por seção (`tokens`, `base`, `header`, `hero`, `projects`, `others`, `future`, `about`, `motion`).
+- `src/main.js`: ponto de entrada.
+- `src/render.js`: monta as seções a partir de `src/data/conteudo.js`.
+- `src/pixel-orb.js`: esfera em pixels da abertura (canvas, pausa fora da tela).
+- `src/future-art.js`: ilustrações SVG dos projetos futuros.
+- `src/header.js`, `reveal.js`, `split-text.js`, `fit-text.js`, `preview.js`, `works-counter.js`: navegação e animações.
+- `scripts/check.mjs`: validação usada por `npm run check` / `npm run build`.
+
+## Acessibilidade e movimento
+
+Rolagem nativa, navegação por teclado, link “Pular para o conteúdo” e menu com Esc. Com `prefers-reduced-motion`, as animações são desligadas e a esfera mostra um único quadro.
+
+## Origem do conteúdo
+
+- ClinicOS: capturas da clínica de demonstração com dados fictícios. O repositório é privado.
+- ND Food, Nexo e outros: textos baseados nos READMEs, `PRODUCT.md` e código dos repositórios públicos em github.com/ANun3s. As capturas foram feitas nos sites publicados no GitHub Pages.
+- Direção de navegação inspirada em revaprasetya.com, com composição e conteúdo próprios.
+
+A versão anterior do site continua no histórico do Git deste repositório.
