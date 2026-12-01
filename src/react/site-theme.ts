@@ -34,7 +34,7 @@ function mesh(stops: string[], seed: number): string[] {
   return out
 }
 
-type Slide = { nome: string; categoria: string; stack: string[] }
+type Slide = { nome: string; categoria: string; stack: string[]; imagem?: { src: string } | null }
 
 /** Cartões do carrossel a partir dos projetos: nome e categoria, numeração e stack. */
 export function warpCards(slides: Slide[]): WarpCard[] {
@@ -51,6 +51,7 @@ export function warpCards(slides: Slide[]): WarpCard[] {
       accent: "#8cc4ff",
       glow: "#3d7dff",
       mesh: mesh(PALETTES[i % PALETTES.length], i * 1.7 + 0.4),
+      image: s.imagem?.src,
     }
   })
 }

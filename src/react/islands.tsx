@@ -1,14 +1,13 @@
-// Ilhas React do site estático: o "hello" em neon na abertura e o carrossel de projetos (Warp Carousel).
+// Ilhas React do site estático: o "hello" em neon na abertura e o carrossel de projetos
+// (Warp Carousel com capturas e o selo CircularText ao passar o mouse).
 // Cada ilha monta em seu elemento; o restante da página continua em JS puro.
 import * as React from "react"
 import { createRoot } from "react-dom/client"
 import { NeonHello } from "@/components/ui/neon-hello"
-import { WarpCarousel } from "@/components/ui/warp-carousel"
 import { destaques, outros } from "../data/conteudo.js"
-import { buildSlides, WORKS_EVENT } from "../works-slides.js"
-import { HELLO_COLORS, warpCards } from "./site-theme"
-
-const FONT = '"Geist", "Helvetica Neue", Arial, sans-serif'
+import { buildSlides } from "../works-slides.js"
+import { HELLO_COLORS } from "./site-theme"
+import { WorksCarousel } from "./works-carousel"
 
 function mountHello() {
   const host = document.querySelector<HTMLElement>("[data-hello]")
@@ -21,20 +20,7 @@ function mountHello() {
 function mountCarousel() {
   const host = document.querySelector<HTMLElement>("[data-works-carousel]")
   if (!host) return
-  const slides = buildSlides(destaques, outros)
-  const announce = (index: number) => document.dispatchEvent(new CustomEvent(WORKS_EVENT, { detail: { index } }))
-  createRoot(host).render(
-    <WarpCarousel
-      cards={warpCards(slides)}
-      onIndexChange={announce}
-      step={1}
-      interval={4.5}
-      background="#ffffff"
-      font={FONT}
-      ariaLabel="Projetos: arraste, clique nas laterais ou use as setas do teclado"
-      style={{ width: "100%", height: "100%" }}
-    />
-  )
+  createRoot(host).render(<WorksCarousel slides={buildSlides(destaques, outros)} />)
 }
 
 try {

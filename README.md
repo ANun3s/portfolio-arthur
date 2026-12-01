@@ -36,7 +36,8 @@ Em `conteudo.js`, `codigoPrivado: true` mostra o selo “Código privado” e oc
 O site continua estático; dois componentes React rodam como "ilhas" empacotadas por esbuild:
 
 - `components/ui/neon-hello.tsx`: o "hello" em neon da abertura, sem fundo (opção `transparent`, acrescentada para o portfólio; cores em `src/react/site-theme.ts`).
-- `components/ui/warp-carousel.tsx`: o carrossel de projetos (cartões gerados em `warpCards()`, em `src/react/site-theme.ts`).
+- `components/ui/warp-carousel.tsx`: o carrossel de projetos, com a captura de cada site (opção `image`, acrescentada para o portfólio; cartões gerados em `warpCards()`, em `src/react/site-theme.ts`).
+- `components/ui/CircularText.jsx` + `CircularText.css` (React Bits): o selo "ver projeto" que segue o ponteiro sobre o carrossel (`src/react/works-carousel.tsx`); clicar no cartão da frente abre o projeto.
 - `components/ui/perspective-carousel.tsx`: carrossel anterior, mantido para reuso (não está na página).
 - `components/demos/`: exemplos de uso dos componentes.
 - `lib/utils.ts`: `cn()` (clsx + tailwind-merge), como no shadcn.

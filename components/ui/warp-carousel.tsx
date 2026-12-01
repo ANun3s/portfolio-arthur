@@ -30,6 +30,8 @@ export interface WarpCard {
   accent?: string;
   /** Labels for the detail: slider ends, or the crosshair pill and its two badges. */
   labels?: string[];
+  /** Screenshot shown in the middle of the card; the numeral moves to the bottom right (portfolio addition). */
+  image?: string;
 }
 
 export interface WarpCarouselProps {
@@ -374,6 +376,52 @@ function paintMesh(ctx: CanvasRenderingContext2D, w: number, h: number, mesh: st
   ctx.putImageData(img, 0, 0);
 }
 
+// Card screenshots, loaded once and shared (portfolio addition).
+const IMAGES = new Map<string, HTMLImageElement>();
+function loadImage(src: string, onReady: () => void) {
+  const cached = IMAGES.get(src);
+  if (cached) {
+    if (cached.complete && cached.naturalWidth) return;
+    cached.addEventListener("load", onReady, { once: true });
+    return;
+  }
+  const img = new Image();
+  img.decoding = "async";
+  img.addEventListener("load", onReady, { once: true });
+  img.src = src;
+  IMAGES.set(src, img);
+}
+
+function paintImage(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number) {
+  // object-fit: cover, anchored at the top so the site header stays visible
+  const ratio = w / h;
+  const iw = img.naturalWidth;
+  const ih = img.naturalHeight;
+  let sw = iw;
+  let sh = iw / ratio;
+  if (sh > ih) { sh = ih; sw = ih * ratio; }
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetY = 4;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 6);
+  ctx.fillStyle = "#0b1428";
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 6);
+  ctx.clip();
+  ctx.drawImage(img, (iw - sw) / 2, 0, sw, sh, x, y, w, h);
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 6);
+  ctx.stroke();
+}
+
 function fontStr(weight: number, px: number, family: string) {
   return `${weight} ${px}px ${family}`;
 }
@@ -409,6 +457,19 @@ function paintCard(cv: HTMLCanvasElement, card: WarpCard, family: string) {
   if (card.footer) {
     ctx.fillStyle = rgba(white, 0.88);
     ctx.fillText(card.footer, 17, 295);
+  }
+
+  // screenshot card: the image takes the middle, the numeral sits small at the bottom right
+  const shot = card.image ? IMAGES.get(card.image) : undefined;
+  if (shot && shot.complete && shot.naturalWidth) {
+    paintImage(ctx, shot, 14, 64, 228, 150);
+    const smallNum = sizeForCap(ctx, 300, family, 16);
+    ctx.font = fontStr(300, smallNum, family);
+    ctx.textAlign = "right";
+    ctx.fillStyle = rgba(white, 0.92);
+    ctx.fillText(card.value || "", 239, 296);
+    ctx.textAlign = "left";
+    return;
   }
 
   // numeral
@@ -1313,6 +1374,8 @@ export function WarpCarousel({
       draw(performance.now() / 1000);
     };
     fonts?.addEventListener?.("loadingdone", repaint);
+    // repaint the cards once each screenshot arrives (portfolio addition)
+    list.forEach((c) => { if (c.image) loadImage(c.image, repaint); });
 
     draw(t0);
     kick();
