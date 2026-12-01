@@ -1,9 +1,9 @@
 Bundled license information:
 
-react/cjs/react.production.js:
+scheduler/cjs/scheduler.production.js:
   /**
    * @license React
-   * react.production.js
+   * scheduler.production.js
    *
    * Copyright (c) Meta Platforms, Inc. and affiliates.
    *
@@ -11,10 +11,10 @@ react/cjs/react.production.js:
    * LICENSE file in the root directory of this source tree.
    */
 
-scheduler/cjs/scheduler.production.js:
+react/cjs/react.production.js:
   /**
    * @license React
-   * scheduler.production.js
+   * react.production.js
    *
    * Copyright (c) Meta Platforms, Inc. and affiliates.
    *
@@ -53,12 +53,4 @@ react/cjs/react-jsx-runtime.production.js:
    *
    * This source code is licensed under the MIT license found in the
    * LICENSE file in the root directory of this source tree.
-   */
-
-lucide-react/dist/esm/Icon.mjs:
-  /**
-   * @license lucide-react v1.84.0 - ISC
-   *
-   * This source code is licensed under the ISC license.
-   * See the LICENSE file in the root directory of this source tree.
    */

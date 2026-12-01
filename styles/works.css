@@ -6,17 +6,16 @@
 .works__all:hover { color: var(--accent); }
 .works__count { margin-left: auto; font-size: 1.5rem; letter-spacing: -0.04em; color: var(--accent); }
 
-.works__stage { position: relative; flex: 1; min-height: clamp(460px, 44vw, 600px); margin-top: 1rem; }
+.works__stage { position: relative; display: flex; flex-direction: column; align-items: stretch; margin-top: 1rem; }
 .works__title {
-  position: absolute; z-index: 0; left: 0; right: 0; top: 0;
-  text-align: center; pointer-events: none;
-  font-size: clamp(3rem, 10.2vw, 9.2rem); font-weight: 500; line-height: 0.77; letter-spacing: -0.05em;
-  color: var(--accent); white-space: nowrap; opacity: 0.95;
+  position: relative; text-align: center; pointer-events: none;
+  font-size: clamp(3rem, 9vw, 8.2rem); font-weight: 500; line-height: 0.82; letter-spacing: -0.05em;
+  color: var(--accent); white-space: nowrap; min-height: 0.9em;
 }
 .works__title .swap { display: inline-block; transition: transform 600ms var(--ease-out), opacity 400ms ease, filter 500ms var(--ease-out); }
 .works__title .swap.is-out { transform: translateY(30%); opacity: 0; filter: blur(8px); }
-.works__carousel { position: absolute; inset: 9% 0 0; z-index: 1; }
-.works__carousel [role="region"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 16px; }
+.works__carousel { position: relative; height: clamp(420px, 40vw, 560px); margin-top: -0.5rem; }
+.works__carousel [role="region"]:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 
 .works__info {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gutter); align-items: end;
@@ -44,17 +43,13 @@
 @media (max-width: 860px) {
   .works__head { gap: 1rem; }
   .works__label { font-size: 1.5rem; }
-  .works__stage { min-height: 420px; flex: none; }
   .works__title { font-size: 15vw; white-space: normal; padding: 0 var(--gutter); }
   .works__info { grid-template-columns: 1fr; }
   .works__summary { font-size: 1.25rem; }
   .works__numbers dd { font-size: 2.25rem; }
 }
 
-/* As imagens do carrossel seguem os utilitários do componente (h-full, object-cover),
-   não o reset global de <img> (CSS sem camada venceria as camadas do Tailwind). */
-.works__carousel img { width: 100%; height: 100%; max-width: none; }
 @media (max-width: 860px) {
-  .works__stage { min-height: 500px; }
-  .works__carousel { inset: 12% 0 0; }
+  .works__title { font-size: 13vw; white-space: normal; }
+  .works__carousel { height: 440px; }
 }

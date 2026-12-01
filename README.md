@@ -35,11 +35,12 @@ Em `conteudo.js`, `codigoPrivado: true` mostra o selo “Código privado” e oc
 
 O site continua estático; dois componentes React rodam como "ilhas" empacotadas por esbuild:
 
-- `components/ui/neon-hello.tsx`: o "hello" em neon da abertura (cores do site em `src/react/site-theme.ts`).
-- `components/ui/perspective-carousel.tsx`: o carrossel em perspectiva dos projetos.
-- `components/demos/neon-hello-demo.tsx`: exemplo de uso do componente.
+- `components/ui/neon-hello.tsx`: o "hello" em neon da abertura, sem fundo (opção `transparent`, acrescentada para o portfólio; cores em `src/react/site-theme.ts`).
+- `components/ui/warp-carousel.tsx`: o carrossel de projetos (cartões gerados em `warpCards()`, em `src/react/site-theme.ts`).
+- `components/ui/perspective-carousel.tsx`: carrossel anterior, mantido para reuso (não está na página).
+- `components/demos/`: exemplos de uso dos componentes.
 - `lib/utils.ts`: `cn()` (clsx + tailwind-merge), como no shadcn.
-- `src/react/islands.tsx`: monta as ilhas em `[data-hello]` e `[data-works-carousel]`.
+- `src/react/islands.tsx`: monta as ilhas em `[data-hello]` e `[data-works-carousel]`; o carrossel avisa o projeto ativo pelo evento `works:change`.
 - `styles/tailwind.css`: Tailwind 4 só com tema e utilitários (sem o reset), gerado em `assets/build/tw.css`.
 
 Por que `components/ui`: é o caminho padrão do shadcn (alias `@/components/ui`, definido em `tsconfig.json`). Componentes copiados de catálogos que seguem esse padrão funcionam sem ajustar imports.

@@ -35,6 +35,8 @@ export interface NeonHelloProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode
   /** Accessible name. Defaults to the word. */
   label?: string
+  /** Transparent stage: no black background, the light keeps its colour over whatever is behind (portfolio addition). */
+  transparent?: boolean
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -626,6 +628,7 @@ uniform float uRot;       // perimeter turn, 0..4
 uniform vec3 uGain;       // frame, glow, word
 uniform vec4 uPointer;    // css x, y, hover, reach (css px)
 uniform float uSeed;
+uniform float uTransparent; // 1: alpha from the light itself, no black stage
 out vec4 o;
 const float GLOW_ON_GLASS = 0.7;
 
@@ -673,6 +676,11 @@ void main() {
     light += f * uGain.x * (1.0 + 1.1 * uPointer.z * near);
   }
   vec3 col = 1.0 - exp(-max(light, 0.0));
+  if (uTransparent > 0.5) {
+    float a = clamp(max(col.r, max(col.g, col.b)) * 1.15, 0.0, 1.0);
+    o = vec4(clamp(col / max(a, 1e-3), 0.0, 1.0), a);
+    return;
+  }
   // Fine grain against banding in the long falloff.
   col += (hash(fc + uSeed) - 0.5) * (2.0 / 255.0);
   o = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -763,6 +771,7 @@ export function NeonHello({
   loop = true,
   interactive = true,
   scale = 0.76,
+  transparent = false,
   children,
   label,
   className,
@@ -784,7 +793,7 @@ export function NeonHello({
   React.useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const gl = canvas.getContext("webgl2", { premultipliedAlpha: false, alpha: false, antialias: false })
+    const gl = canvas.getContext("webgl2", { premultipliedAlpha: false, alpha: transparent, antialias: false })
     if (!gl || !(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))) {
       setFallback(true)
       return
@@ -1074,6 +1083,7 @@ export function NeonHello({
         gl!.uniform3f(comp!.u("uGain"), breathe, bloom * top, amount)
         gl!.uniform4f(comp!.u("uPointer"), px, py, hover, 0.28 * Math.min(W, H))
         gl!.uniform1f(comp!.u("uSeed"), moving ? Math.floor(t * 30) % 97 : 0)
+        gl!.uniform1f(comp!.u("uTransparent"), transparent ? 1 : 0)
         gl!.drawArrays(gl!.TRIANGLES, 0, 3)
         gl!.bindVertexArray(null)
       },
@@ -1137,7 +1147,7 @@ export function NeonHello({
       for (const v of [triVao, segVao, sparkVao]) gl.deleteVertexArray(v)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [path, colorKey, frameKey, speed, loop, interactive, scale, fallback])
+  }, [path, colorKey, frameKey, speed, loop, interactive, scale, fallback, transparent])
 
   const track = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = rootRef.current?.getBoundingClientRect()
@@ -1154,7 +1164,7 @@ export function NeonHello({
       role="img"
       aria-label={label ?? word}
       className={className ? `neon-hello-root ${className}` : "neon-hello-root"}
-      style={{ position: "relative", overflow: "hidden", background: "#000", ...style }}
+      style={{ position: "relative", overflow: "hidden", background: transparent ? "transparent" : "#000", ...style }}
       onPointerMove={(e) => {
         if (interactive) track(e)
         onPointerMove?.(e)

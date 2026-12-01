@@ -12,8 +12,8 @@ export const perfil = {
 
 // Faixa "Em números" da introdução. Use apenas números verdadeiros.
 export const numeros = [
-  { valor: 7, sufixo: '', legenda: 'repositórios públicos no GitHub' },
-  { valor: 6, sufixo: '', legenda: 'sites publicados no GitHub Pages' },
+  { valor: 8, sufixo: '', legenda: 'repositórios públicos no GitHub' },
+  { valor: 7, sufixo: '', legenda: 'sites publicados no GitHub Pages' },
 ];
 
 // Tecnologias exibidas na faixa da introdução.
@@ -129,12 +129,12 @@ export const outros = [
     imagem: 'assets/projects/sete-passos.jpg',
   },
   {
-    nome: 'Núcleo Hardware',
-    descricao: 'Site educativo sobre 15 peças e periféricos de computador, com imagens, animações e balões interativos.',
-    stack: ['TypeScript'],
-    repositorio: 'https://github.com/ANun3s/nucleo-hardware',
-    site: '',
-    imagem: '',
+    nome: 'ClinicOS — landing page',
+    descricao: 'Página de apresentação do ClinicOS com a demonstração da Clínica Aurora: agenda, recepção, prontuário e equipe, com dados fictícios.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'Three.js'],
+    repositorio: 'https://github.com/ANun3s/clinicos-landing',
+    site: 'https://anun3s.github.io/clinicos-landing/',
+    imagem: 'assets/projects/clinicos-landing.jpg',
   },
 ];
 
