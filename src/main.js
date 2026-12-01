@@ -9,6 +9,9 @@ import { initPixelOrb } from './pixel-orb.js';
 import { buildSlides, initWorksCarousel } from './works-carousel.js';
 import { initServices } from './services.js';
 import { initClock } from './clock.js';
+import { initFluid } from './fluid.js';
+import { initSmoothScroll } from './smooth-scroll.js';
+import { initScenes } from './scenes-loader.js';
 
 const { perfil, destaques, outros } = conteudo;
 
@@ -41,3 +44,6 @@ safely('revelação', initReveal);
 safely('esferas', () => document.querySelectorAll('[data-pixel-orb]').forEach(initPixelOrb));
 safely('serviços', initServices);
 safely('relógio', () => initClock(perfil.fuso));
+safely('rolagem', initSmoothScroll);
+safely('líquido', () => initFluid(document.querySelector('[data-fluid]'), document.querySelector('.hero')));
+safely('cenas 3D', initScenes);

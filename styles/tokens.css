@@ -1,39 +1,54 @@
-/* Tokens de cor, tipografia, espaço e movimento. */
+/* Tokens de cor, tipografia, espaço e movimento. Fundo branco, texto preto, azul de destaque. */
 :root {
-  color-scheme: dark;
-  --bg: #050a16;
-  --surface: #0b1428;
-  --surface-2: #101c36;
-  --line: rgba(241, 245, 255, 0.12);
-  --line-strong: rgba(241, 245, 255, 0.24);
-  --text: #f1f5ff;
-  --text-muted: #a7b3cc;
-  --text-dim: #7d8aa6;
-  --accent: #6aa9ff;
-  --accent-deep: #2f6fd6;
-  --accent-ink: #04101f;
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f3f5f9;
+  --surface-2: #e8ecf3;
+  --line: rgba(10, 10, 10, 0.1);
+  --line-strong: rgba(10, 10, 10, 0.2);
+  --text: #0a0a0a;
+  --text-muted: #4a5160;
+  --text-dim: #6b7280;
+  --accent: #1f5fd6;
+  --accent-deep: #143f91;
+  --accent-soft: #dbe7ff;
+  --accent-ink: #ffffff;
+  --black: #05070d;
 
-  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --black: #02050d;
+  --font-display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --text-xs: 0.6875rem;
   --text-sm: 0.875rem;
   --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-lead: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem);
-  --text-h3: clamp(2rem, 1.4rem + 2.6vw, 4rem);
-  --text-h2: clamp(2.75rem, 1.5rem + 5.5vw, 7.5rem);
-  --text-project: clamp(3.5rem, 1rem + 11vw, 11.5rem);
 
   --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
   --space-section: clamp(6rem, 4rem + 8vw, 12rem);
-  --radius: 4px;
-  --radius-lg: 14px;
+  --radius: 6px;
+  --radius-lg: 16px;
   --header-h: 72px;
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 180ms;
-  --dur: 600ms;
-  --dur-slow: 1100ms;
+  /* Curvas fortes (Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 160ms;
+  --dur: 500ms;
+  --dur-slow: 1000ms;
+}
+
+/* Seções escuras mantêm contraste próprio */
+.process, .cta, .theme-dark {
+  --bg: #05070d;
+  --surface: #0d1424;
+  --surface-2: #141d31;
+  --line: rgba(244, 246, 251, 0.12);
+  --line-strong: rgba(244, 246, 251, 0.26);
+  --text: #f4f6fb;
+  --text-muted: #a9b3c7;
+  --text-dim: #8590a6;
+  --accent: #6aa9ff;
+  --accent-ink: #05070d;
+  color: var(--text);
 }

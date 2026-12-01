@@ -8,7 +8,7 @@
   border-bottom: 1px solid transparent;
 }
 .site-header.is-scrolled {
-  background: rgba(5, 10, 22, 0.78);
+  background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
 }
@@ -39,7 +39,7 @@
 .nav__list a[aria-current="true"] { color: var(--accent); }
 
 .menu-toggle {
-  display: none; min-height: 40px; padding: 0 1rem; border: 0; border-radius: var(--radius);
+  display: none; min-height: 44px; padding: 0 1rem; border: 0; border-radius: var(--radius);
   background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 0.875rem;
   text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer;
 }

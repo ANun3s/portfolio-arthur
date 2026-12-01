@@ -1,26 +1,53 @@
-/* Estados de animação. Só se aplicam com JavaScript ativo (classe .js em <html>)
-   e são desligados quando o sistema pede movimento reduzido. */
+/* Movimento: entradas suaves com blur, transições entre seções guiadas pela rolagem
+   e rolagem suave (Lenis). Tudo para quando o sistema pede movimento reduzido. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
 .js [data-reveal] {
-  opacity: 0; transform: translate3d(0, 28px, 0);
-  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  opacity: 0; transform: translate3d(0, 24px, 0); filter: blur(10px);
+  transition: opacity 900ms var(--ease-out), transform 1100ms var(--ease-out), filter 900ms var(--ease-out);
   transition-delay: var(--delay, 0ms);
 }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-reveal].is-in { opacity: 1; transform: none; filter: blur(0); }
 
 .js [data-split] .word { display: inline-block; white-space: nowrap; }
 .js [data-split] .char { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .js [data-split] .char > span {
-  display: inline-block; transform: translate3d(0, 105%, 0);
-  transition: transform var(--dur-slow) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 24ms + var(--delay, 0ms));
+  display: inline-block; transform: translate3d(0, 105%, 0); filter: blur(6px);
+  transition: transform 1000ms var(--ease-out), filter 800ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 22ms + var(--delay, 0ms));
 }
-.js [data-split].is-in .char > span { transform: none; }
+.js [data-split].is-in .char > span { transform: none; filter: blur(0); }
 
 .is-measuring { white-space: nowrap !important; width: max-content !important; justify-self: start; }
 .is-measuring .word { display: inline-block !important; }
 
+/* Transições entre seções (scroll-driven animations; sem suporte, as seções aparecem normalmente) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > :not(.fluid) { animation: hero-out linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
+    .intro, .works, .services, .faq, .footer {
+      transform-origin: 50% 0;
+      animation: section-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+    .cta, .process__opener {
+      animation: section-curtain linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes hero-out { to { transform: translateY(-6vh) scale(0.96); opacity: 0.25; filter: blur(6px); } }
+@keyframes section-rise {
+  from { transform: translateY(10vh) scale(0.94); opacity: 0.35; filter: blur(8px); border-radius: 48px 48px 0 0; }
+  to { transform: none; opacity: 1; filter: none; border-radius: 0; }
+}
+@keyframes section-curtain {
+  from { clip-path: inset(12% 6% 0 6% round 40px); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
-  .js [data-reveal], .js [data-split] .char > span { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+  .js [data-reveal], .js [data-split] .char > span { opacity: 1; transform: none; filter: none; }
 }

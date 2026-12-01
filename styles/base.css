@@ -1,6 +1,6 @@
 /* Base, tipografia, botões e utilitários. */
 *, *::before, *::after { box-sizing: border-box; }
-html { overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
 body {
   margin: 0;
   background: var(--bg);
@@ -8,7 +8,6 @@ body {
   font-family: var(--font-display);
   font-size: var(--text-base);
   line-height: 1.5;
-  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -52,8 +51,8 @@ button { font: inherit; color: inherit; }
 .btn--solid { background: var(--accent); color: var(--accent-ink); }
 .btn--ghost { border-color: var(--line-strong); color: var(--text); }
 .btn--lg { min-height: 56px; padding: 1rem 1.5rem; font-size: 1rem; }
-@media (hover: hover) {
-  .btn--solid:hover { background: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--solid:hover { background: var(--text); color: var(--bg); transform: translateY(-1px); }
   .btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
 }
 

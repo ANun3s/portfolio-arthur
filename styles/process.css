@@ -80,3 +80,14 @@
   .art-phone-move { offset-distance: 25%; }
   .art-pulse { display: none; }
 }
+
+/* Cenas 3D dos próximos passos */
+.panel__art { position: relative; min-height: 46svh; }
+.panel__art > canvas.scene3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 900ms var(--ease-out); }
+.panel__art.is-3d > canvas.scene3d { opacity: 1; }
+.panel__art.is-3d > svg { opacity: 0; transition: opacity 400ms var(--ease-out); }
+.panel__art > svg { position: relative; }
+@media (max-width: 860px) {
+  .panel { align-content: space-between; }
+  .panel__art { min-height: 0; height: min(68vw, 46svh); align-self: center; padding: 0; }
+}

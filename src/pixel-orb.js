@@ -4,7 +4,7 @@
 import { prefersReducedMotion } from './dom.js';
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-const COLORS = ['#13254a', '#2f6fd6', '#6aa9ff', '#e4eeff'];
+const COLORS = ['#0b1f4a', '#1f5fd6', '#5b9bff', '#bcd6ff'];
 const RADIUS = 0.74;
 const PARTICLES = 150;
 

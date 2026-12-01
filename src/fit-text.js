@@ -28,6 +28,8 @@ export function initFitText(selector) {
   const run = () => nodes.forEach(fit);
   run();
   document.fonts?.ready.then(run).catch(() => {});
+  document.fonts?.addEventListener?.('loadingdone', run); // a fonte web pode chegar depois do primeiro ajuste
+  window.addEventListener('load', run, { once: true });
   let frame = 0;
   window.addEventListener('resize', () => {
     cancelAnimationFrame(frame);

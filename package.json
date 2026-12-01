@@ -7,6 +7,10 @@
   "scripts": {
     "dev": "python3 scripts/serve.py 4188",
     "check": "node scripts/check.mjs",
-    "build": "node scripts/check.mjs"
+    "build": "esbuild src/three/index.js --bundle --minify --format=esm --target=es2020 --outfile=assets/build/scenes.js --legal-comments=linked && node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.186.1"
   }
 }

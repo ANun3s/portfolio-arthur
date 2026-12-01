@@ -31,9 +31,18 @@ Em `conteudo.js`, `codigoPrivado: true` mostra o selo “Código privado” e oc
 - `src/header.js`, `reveal.js`, `split-text.js`, `fit-text.js`, `preview.js`, `works-counter.js`: navegação e animações.
 - `scripts/check.mjs`: validação usada por `npm run check` / `npm run build`.
 
+## 3D, líquido e rolagem
+
+- `src/three/`: cenas em Three.js (esfera de pixels 3D da abertura, mão com rastreamento + MacBook, scanner com boneco e iPhone). São empacotadas por `npm run build` em `assets/build/scenes.js` (arquivo gerado e versionado, para o GitHub Pages servir sem etapa de build). Depois de editar `src/three/`, rode `npm run build` (requer `three` e `esbuild` em `node_modules`).
+- `assets/models/macbook.glb`: modelo próprio do projeto MacBook Neo 3D; a tela recebe a animação do cursor.
+- `src/fluid.js`: efeito líquido da abertura (WebGL2), ativado pelo mouse.
+- `src/smooth-scroll.js`: rolagem suave com atraso (Lenis, MIT, em `src/vendor/`) e blur leve proporcional à velocidade.
+- Transições entre seções usam scroll-driven animations do CSS (`styles/motion.css`); navegadores sem suporte mostram as seções normalmente.
+- Sem WebGL, a arte 2D/SVG continua no lugar das cenas.
+
 ## Acessibilidade e movimento
 
-Rolagem nativa, navegação por teclado, link “Pular para o conteúdo” e menu com Esc. Com `prefers-reduced-motion`, as animações são desligadas e a esfera mostra um único quadro.
+Navegação por teclado, link “Pular para o conteúdo” e menu com Esc. Com `prefers-reduced-motion`, a rolagem volta a ser nativa, o líquido e o blur são desligados e as cenas 3D mostram um único quadro.
 
 ## Origem do conteúdo
 

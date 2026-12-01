@@ -2,7 +2,7 @@
 .footer {
   position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto;
   padding: 2.5rem var(--gutter) 1.5rem; overflow: hidden;
-  background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(106, 169, 255, 0.14), transparent 70%), var(--bg);
+  background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(31, 95, 214, 0.08), transparent 70%), var(--bg);
   border-top: 1px solid var(--line);
 }
 .footer .label { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0; color: var(--text-muted); margin-bottom: 1rem; }

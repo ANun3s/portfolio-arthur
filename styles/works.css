@@ -17,7 +17,6 @@
   text-align: center; pointer-events: none;
   font-size: clamp(3rem, 10.2vw, 9.2rem); font-weight: 500; line-height: 0.77; letter-spacing: -0.05em;
   color: var(--accent); white-space: nowrap;
-  text-shadow: 0 10px 40px rgba(5, 10, 22, 0.6);
 }
 .works__title .swap { display: inline-block; transition: transform 700ms var(--ease-out), opacity 500ms ease; }
 .works__title .swap.is-out { transform: translateY(40%); opacity: 0; }
@@ -38,7 +37,7 @@
 }
 .slide__card img { width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none; }
 .slide__card::after {
-  content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(5, 10, 22, 0.55));
+  content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(255, 255, 255, 0.5));
   opacity: calc(min(1, var(--a)) * 0.9 + 0.1);
 }
 .slide__empty { display: grid; place-items: center; height: 100%; font-size: 2rem; font-weight: 500; letter-spacing: -0.04em; color: var(--accent);
@@ -47,7 +46,7 @@
 
 .works__arrow {
   position: absolute; z-index: 6; top: 55%; width: 48px; height: 48px; border-radius: 50%;
-  border: 1px solid var(--line-strong); background: rgba(5, 10, 22, 0.6); color: var(--text); font-size: 1.125rem; cursor: pointer;
+  border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.85); color: var(--text); font-size: 1.125rem; cursor: pointer;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 .works__arrow:hover { background: var(--accent); color: var(--accent-ink); }

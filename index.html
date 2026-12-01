@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Arthur Nunes Freitas — Desenvolvo sites, sistemas e automações</title>
   <meta name="description" content="Portfólio de Arthur Nunes Freitas, estudante do COTEMIG em Belo Horizonte. Projetos de software, web, automação e redes.">
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Geist+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/header.css">
@@ -85,13 +85,10 @@
         </div>
       </div>
 
-      <div class="hero__art">
+      <canvas class="fluid" data-fluid aria-hidden="true"></canvas>
+
+      <div class="hero__art" data-orb3d>
         <canvas class="pixel-orb" data-pixel-orb aria-hidden="true"></canvas>
-        <a class="reel" href="#projetos" data-reveal>
-          <span class="reel__media"><img src="assets/projects/clinicos-agenda.jpg" alt="" width="1440" height="960" fetchpriority="high"></span>
-          <span class="reel__caption"><span class="reel__dot" aria-hidden="true"></span>Eu desenvolvo o ClinicOS</span>
-          <span class="reel__bar"><span>Veja como</span><span aria-hidden="true">▶</span></span>
-        </a>
       </div>
 
       <div class="hero__pitch">

@@ -12,7 +12,7 @@
   position: absolute; left: 50%; top: 50%;
   width: clamp(120px, 13vw, 200px); aspect-ratio: 9 / 15; object-fit: cover;
   border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 30px 60px -24px rgba(10, 20, 40, 0.35);
   transform: translate(-50%, -50%) translateX(calc(var(--n) * 38%)) rotate(calc(var(--n) * 6deg)) translateZ(calc(var(--n) * var(--n) * -30px));
   transition: transform 1.2s var(--ease-out);
 }

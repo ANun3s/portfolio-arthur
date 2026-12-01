@@ -49,7 +49,7 @@ function renderFuturo(projeto, index, total) {
       el('p', { className: 'panel__section', text: 'Próximos passos' }),
       el('p', { className: 'panel__count', text: `${index + 1} — ${total}` }),
     ]),
-    el('div', { className: 'panel__art', attrs: { 'aria-hidden': 'true' } }, [createFutureArt(projeto.visual)]),
+    el('div', { className: 'panel__art', attrs: { 'aria-hidden': 'true', 'data-scene': projeto.visual } }, [createFutureArt(projeto.visual)]),
     el('div', { className: 'panel__bottom' }, [
       el('div', {}, [
         el('p', { className: 'panel__label', text: `[ ${projeto.rotulo} ]` }),
