@@ -6,7 +6,18 @@ export const perfil = {
   nome: 'Arthur Nunes Freitas',
   github: 'https://github.com/ANun3s',
   email: 'arthurnunesfreitas7@gmail.com',
+  cidade: 'Belo Horizonte, MG',
+  fuso: 'America/Sao_Paulo',
 };
+
+// Faixa "Em números" da introdução. Use apenas números verdadeiros.
+export const numeros = [
+  { valor: 7, sufixo: '', legenda: 'repositórios públicos no GitHub' },
+  { valor: 6, sufixo: '', legenda: 'sites publicados no GitHub Pages' },
+];
+
+// Tecnologias exibidas na faixa da introdução.
+export const tecnologias = ['.NET', 'React', 'PostgreSQL', 'JavaScript', 'Python', 'Three.js'];
 
 // Projetos em destaque, na ordem em que aparecem.
 // codigoPrivado: true mostra o selo "Código privado" e omite o link do repositório.
@@ -33,6 +44,10 @@ export const destaques = [
       celular: { src: 'assets/projects/clinicos-celular.jpg', alt: 'Agenda do ClinicOS na versão para celular' },
     },
     aviso: 'Capturas da clínica de demonstração, com dados fictícios.',
+    numeros: [
+      { valor: '3', legenda: 'Módulos: agenda, cadastros e prontuários' },
+      { valor: '2026', legenda: 'Em desenvolvimento' },
+    ],
   },
   {
     id: 'nd-food',
@@ -55,6 +70,10 @@ export const destaques = [
       principal: { src: 'assets/projects/nd-food.jpg', alt: 'Página inicial do ND Food com um hambúrguer ilustrado em 3D' },
     },
     aviso: 'Projeto de estudo. Restaurantes, pedidos e dados são fictícios.',
+    numeros: [
+      { valor: '4', legenda: 'Coleções na API de demonstração' },
+      { valor: '3D', legenda: 'Cenas em Three.js' },
+    ],
   },
   {
     id: 'nexo',
@@ -76,6 +95,10 @@ export const destaques = [
       principal: { src: 'assets/projects/nexo.jpg', alt: 'Abertura do site Nexo com o título Finanças em foco, negócios em movimento' },
     },
     aviso: 'Demonstração: não conecta contas bancárias nem executa agentes reais.',
+    numeros: [
+      { valor: 'IA', legenda: 'Agentes de vendas, atendimento e orientação' },
+      { valor: '2026', legenda: 'Publicado no GitHub Pages' },
+    ],
   },
 ];
 
@@ -134,3 +157,38 @@ export const futuros = [
     visual: 'scanner',
   },
 ];
+
+// Lista "O que eu faço" (no estilo de serviços). imagem é opcional; visual usa uma ilustração.
+export const servicos = [
+  { nome: 'Desenvolvimento web', itens: ['Sites responsivos', 'Animações de rolagem', 'React e Vite', 'Acessibilidade'], imagem: 'assets/projects/elo.jpg' },
+  { nome: 'Sistemas', itens: ['API em .NET', 'React', 'PostgreSQL', 'Cadastros e agenda'], imagem: 'assets/projects/clinicos-pacientes.jpg' },
+  { nome: 'Automação', itens: ['Python', 'Visão computacional', 'MediaPipe', 'Scripts'], visual: 'maos' },
+  { nome: 'Redes', itens: ['Fundamentos de redes', 'Hardware', 'Montagem e manutenção', 'Suporte técnico'], visual: 'rede' },
+];
+
+// Perguntas frequentes.
+export const perguntas = [
+  {
+    pergunta: 'Onde você estuda?',
+    resposta: 'No COTEMIG, em Belo Horizonte, onde curso o ensino médio técnico. A formação reúne programação, banco de dados, hardware e redes.',
+  },
+  {
+    pergunta: 'Com quais tecnologias você trabalha?',
+    resposta: 'Nos meus projetos uso .NET, React e PostgreSQL no ClinicOS; JavaScript, React, Vite e Three.js nos sites; e Python com MediaPipe no protótipo de controle por gestos.',
+  },
+  {
+    pergunta: 'O código do ClinicOS é aberto?',
+    resposta: 'Não. O repositório é privado. As telas mostradas aqui são da clínica de demonstração, com dados fictícios.',
+  },
+  {
+    pergunta: 'Você está disponível para estágio?',
+    resposta: 'Sim. Busco minha primeira oportunidade de estágio em tecnologia para transformar o que aprendo em experiência profissional.',
+  },
+  {
+    pergunta: 'Qual é o melhor jeito de falar com você?',
+    resposta: 'Pelo GitHub ou por e-mail. Os links estão no fim da página.',
+  },
+];
+
+// Passos da chamada final.
+export const passos = ['Você me conta a ideia ou a vaga', 'Eu mostro projetos parecidos que já fiz', 'Combinamos os próximos passos'];

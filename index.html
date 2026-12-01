@@ -14,15 +14,18 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..700&family=IBM+Plex+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/header.css">
   <link rel="stylesheet" href="styles/hero.css">
-  <link rel="stylesheet" href="styles/projects.css">
-  <link rel="stylesheet" href="styles/others.css">
-  <link rel="stylesheet" href="styles/future.css">
-  <link rel="stylesheet" href="styles/about.css">
+  <link rel="stylesheet" href="styles/intro.css">
+  <link rel="stylesheet" href="styles/works.css">
+  <link rel="stylesheet" href="styles/services.css">
+  <link rel="stylesheet" href="styles/process.css">
+  <link rel="stylesheet" href="styles/faq.css">
+  <link rel="stylesheet" href="styles/cta.css">
+  <link rel="stylesheet" href="styles/footer.css">
   <link rel="stylesheet" href="styles/motion.css">
   <script src="src/boot.js"></script>
   <script type="module" src="src/main.js"></script>
@@ -34,18 +37,18 @@
     <a class="brand" href="#topo" aria-label="Arthur Nunes Freitas, voltar ao início">
       <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand__text">
-        <span>Software, web, automação e redes</span>
+        <span>Sites, sistemas e automações</span>
         <span>Arthur Nunes Freitas © <span data-year>2026</span></span>
       </span>
     </a>
     <nav class="nav" aria-label="Principal">
       <ul class="nav__list">
+        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#futuros">Futuros</a></li>
-        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
-      <a class="btn btn--solid nav__cta" href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github>GitHub</a>
+      <a class="btn btn--solid nav__cta" href="#contato">Fale comigo</a>
     </nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
       <span data-menu-label>Menu</span>
@@ -53,26 +56,42 @@
   </header>
 
   <div class="menu" id="menu" data-menu hidden>
+    <p class="menu__eyebrow label">Menu</p>
     <nav aria-label="Menu">
       <ol class="menu__list">
-        <li><a href="#projetos"><span class="mono">01</span>Projetos</a></li>
-        <li><a href="#futuros"><span class="mono">02</span>Futuros</a></li>
-        <li><a href="#sobre"><span class="mono">03</span>Sobre</a></li>
-        <li><a href="#contato"><span class="mono">04</span>Contato</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#futuros">Futuros</a></li>
+        <li><a href="#contato">Contato</a></li>
       </ol>
     </nav>
-    <a class="btn btn--solid btn--lg" href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github>GitHub ↗</a>
+    <div class="menu__foot">
+      <p class="label">Redes</p>
+      <a class="menu__social" href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github>GitHub ↗</a>
+    </div>
   </div>
 
   <main id="conteudo">
+    <!-- ABERTURA -->
     <section class="hero" id="topo" aria-labelledby="hero-title">
-      <div class="hero__meta" data-reveal>
-        <p><span class="mono">COTEMIG</span><span class="mono">Ensino médio técnico</span></p>
-        <p><span class="mono">19°55′S — 43°56′O</span><span class="mono">Belo Horizonte, MG</span></p>
+      <div class="hero__badges" data-reveal>
+        <div class="hero__badge">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M12 22c3-6 5 4 8-2s5 4 8-2"/></svg>
+          <p class="micro">COTEMIG</p><p class="micro">Ensino médio técnico</p>
+        </div>
+        <div class="hero__badge">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="7" ry="17"/><path d="M3 20h34M6 11h28M6 29h28"/></svg>
+          <p class="micro">19°55′S — 43°56′O</p><p class="micro">Belo Horizonte, MG</p><p class="micro">Aberto a estágio</p>
+        </div>
       </div>
 
-      <div class="hero__art" aria-hidden="true">
-        <canvas class="pixel-orb" data-pixel-orb></canvas>
+      <div class="hero__art">
+        <canvas class="pixel-orb" data-pixel-orb aria-hidden="true"></canvas>
+        <a class="reel" href="#projetos" data-reveal>
+          <span class="reel__media"><img src="assets/projects/clinicos-agenda.jpg" alt="" width="1440" height="960" fetchpriority="high"></span>
+          <span class="reel__caption"><span class="reel__dot" aria-hidden="true"></span>Eu desenvolvo o ClinicOS</span>
+          <span class="reel__bar"><span>Veja como</span><span aria-hidden="true">▶</span></span>
+        </a>
       </div>
 
       <div class="hero__pitch">
@@ -83,82 +102,126 @@
       <h1 class="hero__name" id="hero-title" data-split>Arthur Nunes Freitas</h1>
     </section>
 
-    <section class="intro" aria-label="Apresentação">
-      <p class="intro__quote" data-reveal>“Sou estudante do COTEMIG, em Belo Horizonte. Gosto de transformar o que aprendo em projetos práticos, de sistemas web a experimentos com visão computacional.”</p>
-      <dl class="intro__facts" data-reveal>
-        <div><dt class="mono">Formação</dt><dd>Ensino médio técnico · COTEMIG</dd></div>
-        <div><dt class="mono">Foco</dt><dd>Software, web, automação e redes</dd></div>
-        <div><dt class="mono">Base</dt><dd>Belo Horizonte, MG</dd></div>
-      </dl>
-    </section>
+    <!-- SOBRE / INTRODUÇÃO -->
+    <section class="intro" id="sobre" aria-labelledby="intro-title">
+      <h2 class="visually-hidden" id="intro-title">Sobre mim</h2>
+      <div class="intro__text" data-reveal>
+        <p>Sou estudante do COTEMIG, em Belo Horizonte. Gosto de transformar o que aprendo em projetos práticos, de sistemas web a experimentos com visão computacional.</p>
+        <p>No ensino médio técnico aprendo programação, banco de dados, hardware e redes. Nos projetos coloco tudo isso à prova: hoje meu foco principal é o ClinicOS.</p>
+        <p class="intro__aside">(e cada projeto novo me ensina algo que a aula ainda não ensinou).</p>
+      </div>
+      <div class="fan" data-fan aria-hidden="true">
+        <img src="assets/projects/nd-food.jpg" alt="" loading="lazy">
+        <img src="assets/projects/entrelinhas.jpg" alt="" loading="lazy">
+        <img src="assets/profile/arthur-480.webp" alt="" loading="lazy">
+        <img src="assets/projects/nexo.jpg" alt="" loading="lazy">
+        <img src="assets/projects/elo.jpg" alt="" loading="lazy">
+      </div>
 
-    <section class="works" id="projetos" aria-labelledby="works-title">
-      <div class="section-head">
-        <h2 class="section-head__title" id="works-title">Projetos</h2>
-        <a class="section-head__link" href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github>Ver no GitHub →</a>
-        <p class="section-head__count mono" aria-hidden="true"><span data-work-current>1</span> — <span data-work-total>3</span></p>
-      </div>
-      <div class="works__list" data-destaques>
-        <noscript><p class="noscript">Ative o JavaScript para ver os projetos ou acesse <a href="https://github.com/ANun3s">github.com/ANun3s</a>.</p></noscript>
-      </div>
-    </section>
-
-    <section class="others" id="outros" aria-labelledby="others-title">
-      <div class="others__head">
-        <h2 class="others__title" id="others-title" data-reveal>Outros projetos</h2>
-        <p class="others__intro" data-reveal>Sites e estudos publicados no meu GitHub, cada um com um objetivo diferente.</p>
-      </div>
-      <ul class="others__list" data-outros></ul>
-      <div class="others__preview" aria-hidden="true" data-preview><img alt="" data-preview-img></div>
-    </section>
-
-    <section class="future" id="futuros" aria-labelledby="future-title">
-      <div class="future__intro">
-        <p class="eyebrow mono" data-reveal>Projetos futuros</p>
-        <h2 class="future__title" id="future-title" data-split>Próximos passos</h2>
-      </div>
-      <div class="future__list" data-futuros></div>
-    </section>
-
-    <section class="about" id="sobre" aria-labelledby="about-title">
-      <div class="about__photo" data-reveal>
-        <img src="assets/profile/arthur-480.webp" srcset="assets/profile/arthur-240.webp 240w, assets/profile/arthur-480.webp 480w"
-             sizes="(max-width: 720px) 70vw, 360px" width="480" height="600" alt="Retrato de Arthur Nunes Freitas" loading="lazy" decoding="async">
-      </div>
-      <div class="about__body">
-        <p class="eyebrow mono" data-reveal>Sobre mim</p>
-        <h2 class="about__title" id="about-title" data-split>Aprendo construindo.</h2>
-        <div class="about__text" data-reveal>
-          <p>Sou Arthur Nunes Freitas e curso o ensino médio técnico no COTEMIG, em Belo Horizonte. A formação me dá a base em programação, banco de dados, hardware e redes; os projetos são onde eu coloco tudo isso à prova.</p>
-          <p>Gosto de desenvolvimento web e de sistemas, de automatizar tarefas repetitivas e de entender como as redes conectam tudo. Hoje meu projeto principal é o ClinicOS e, em paralelo, faço experimentos com visão computacional.</p>
+      <div class="intro__strip">
+        <div>
+          <h3 class="label">Tecnologias que uso</h3>
+          <ul class="tech" data-tecnologias></ul>
         </div>
-        <ul class="about__tags" data-reveal>
-          <li>Desenvolvimento web</li>
-          <li>Sistemas</li>
-          <li>Automação</li>
-          <li>Redes</li>
-          <li>Visão computacional</li>
-        </ul>
+        <div>
+          <h3 class="label">Em números</h3>
+          <dl class="stats" data-numeros></dl>
+        </div>
       </div>
     </section>
 
-    <section class="contact" id="contato" aria-labelledby="contact-title">
-      <p class="eyebrow mono" data-reveal>Contato</p>
-      <h2 class="contact__title" id="contact-title" data-split>Vamos construir algo?</h2>
-      <p class="contact__text" data-reveal>Estou aberto a conversar sobre estágio, projetos e ideias. O caminho mais rápido é pelo GitHub ou por e-mail.</p>
-      <div class="contact__actions" data-reveal>
-        <a class="btn btn--solid btn--lg" href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github>github.com/ANun3s ↗</a>
-        <a class="btn btn--ghost btn--lg" href="mailto:arthurnunesfreitas7@gmail.com" data-email>Enviar e-mail</a>
+    <!-- PROJETOS -->
+    <section class="works" id="projetos" aria-labelledby="works-title" aria-roledescription="carrossel">
+      <div class="works__head">
+        <h2 class="works__label" id="works-title">Projetos</h2>
+        <a class="works__all" href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github>Ver todos no GitHub →</a>
+        <p class="works__count" aria-hidden="true"><span data-works-current>1</span> — <span data-works-total>1</span></p>
+      </div>
+      <div class="works__stage" data-works-stage tabindex="0" aria-label="Projetos. Arraste, deslize ou use as setas para navegar.">
+        <h3 class="works__title" data-works-title aria-live="polite"></h3>
+        <div class="works__track" data-works-track></div>
+        <button class="works__arrow works__arrow--prev" type="button" data-works-prev aria-label="Projeto anterior">←</button>
+        <button class="works__arrow works__arrow--next" type="button" data-works-next aria-label="Próximo projeto">→</button>
+      </div>
+      <p class="visually-hidden">Arraste, deslize ou use as setas do teclado para navegar entre os projetos.</p>
+      <div class="works__info" data-works-info></div>
+      <noscript><p class="noscript">Ative o JavaScript para ver os projetos ou acesse <a href="https://github.com/ANun3s">github.com/ANun3s</a>.</p></noscript>
+    </section>
+
+    <!-- O QUE EU FAÇO -->
+    <section class="services" aria-labelledby="services-title">
+      <div class="services__top">
+        <canvas class="pixel-orb pixel-orb--small" data-pixel-orb aria-hidden="true"></canvas>
+        <p class="services__intro" data-reveal>Trabalho com projetos pequenos e grandes, da página de apresentação ao sistema completo, e sigo aprendendo com cada um.</p>
+      </div>
+      <h2 class="visually-hidden" id="services-title">O que eu faço</h2>
+      <div class="services__body">
+        <ul class="services__list" data-servicos></ul>
+        <div class="services__media" data-servicos-media aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- PRÓXIMOS PASSOS (projetos futuros) -->
+    <section class="process" id="futuros" aria-labelledby="process-title">
+      <div class="process__opener">
+        <div class="process__bg" aria-hidden="true"><canvas class="pixel-orb pixel-orb--bg" data-pixel-orb></canvas></div>
+        <h2 class="process__title" id="process-title" data-split>Próximos passos</h2>
+        <p class="process__scroll micro" aria-hidden="true">Role</p>
+      </div>
+      <div class="process__panels" data-futuros></div>
+    </section>
+
+    <!-- PERGUNTAS -->
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 class="faq__title" id="faq-title" data-reveal>Antes de começar, algumas respostas rápidas</h2>
+      <div class="faq__side">
+        <div class="faq__list" data-perguntas></div>
+        <p class="faq__more">Ficou alguma dúvida?</p>
+        <a class="btn btn--solid btn--sm" href="#contato">Vamos conversar</a>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="cta" id="contato" aria-labelledby="cta-title">
+      <div class="cta__bg" aria-hidden="true"><img src="assets/profile/arthur-480.webp" alt="" loading="lazy"></div>
+      <h2 class="cta__title" id="cta-title" data-split>Pronto para tirar uma ideia do papel?</h2>
+      <div class="cta__body">
+        <p class="cta__text" data-reveal>Estou aberto a conversar sobre estágio, projetos e ideias.</p>
+        <ol class="cta__steps" data-passos data-reveal></ol>
+        <a class="btn btn--solid btn--lg" href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github data-reveal>Ver meu GitHub <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p class="footer__name" aria-hidden="true" data-split>Arthur Nunes Freitas</p>
-    <div class="footer__row">
-      <p class="mono">© <span data-year>2026</span> Arthur Nunes Freitas · Belo Horizonte</p>
-      <p class="mono">HTML · CSS · JavaScript</p>
-      <a class="mono" href="#topo">Voltar ao topo ↑</a>
+  <footer class="footer" id="rodape">
+    <div class="footer__top">
+      <p class="label">Menu</p>
+      <ul class="footer__menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#futuros">Futuros</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <p class="label">Redes</p>
+      <ul class="footer__socials">
+        <li><a href="https://github.com/ANun3s" target="_blank" rel="noopener" data-github>GitHub ↗</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__badges" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M12 22c3-6 5 4 8-2s5 4 8-2"/></svg>
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="7" ry="17"/><path d="M3 20h34M6 11h28M6 29h28"/></svg>
+      </div>
+      <div class="footer__info">
+        <p><a href="mailto:arthurnunesfreitas7@gmail.com" data-email data-email-text>arthurnunesfreitas7@gmail.com</a></p>
+        <p>Belo Horizonte, MG<br>Estudante do COTEMIG</p>
+      </div>
+      <div class="footer__clock">
+        <p>Belo Horizonte <span data-clock-time>--:--:--</span></p>
+        <p><span data-clock-date></span> <span>GMT −3</span></p>
+      </div>
+      <p class="footer__year">©<span data-year>2026</span></p>
+      <p class="footer__name">Arthur<br>Nunes Freitas</p>
     </div>
   </footer>
 </body>

@@ -1,7 +1,7 @@
 // Revela elementos ao entrar na tela, com pequeno escalonamento entre irmãos.
 import { prefersReducedMotion } from './dom.js';
 
-const SELECTOR = '[data-reveal], [data-split], .work__frame, .other__thumb';
+const SELECTOR = '[data-reveal], [data-split], [data-fan], [data-roll]';
 const STAGGER_MS = 90;
 
 function assignStagger(nodes) {

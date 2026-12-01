@@ -1,7 +1,7 @@
 // Ajusta o tamanho do nome para ocupar toda a largura disponível.
 // No celular as palavras ficam empilhadas e a maior palavra define o tamanho.
 
-const STACK_BREAKPOINT = 860;
+const STACK_BREAKPOINT = 860; // abaixo disso as palavras ficam empilhadas
 const MEASURE_SIZE = 100;
 
 /** @param {HTMLElement} node */

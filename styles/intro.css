@@ -1,0 +1,52 @@
+/* Sobre: texto à esquerda, cartões em leque à direita e faixa de tecnologias e números. */
+.intro {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter);
+  padding: 2.75rem var(--gutter) 2.5rem;
+  min-height: 100svh; align-content: space-between;
+}
+.intro__text { display: grid; gap: 1.75rem; align-content: start; padding-top: 2rem; max-width: 26ch; font-size: 1.75rem; font-weight: 200; line-height: 1; letter-spacing: -0.05em; }
+.intro__aside { color: var(--text-muted); font-size: 1.25rem; }
+
+.fan { position: relative; height: clamp(300px, 34vw, 480px); perspective: 1200px; }
+.fan img {
+  position: absolute; left: 50%; top: 50%;
+  width: clamp(120px, 13vw, 200px); aspect-ratio: 9 / 15; object-fit: cover;
+  border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  transform: translate(-50%, -50%) translateX(calc(var(--n) * 38%)) rotate(calc(var(--n) * 6deg)) translateZ(calc(var(--n) * var(--n) * -30px));
+  transition: transform 1.2s var(--ease-out);
+}
+.fan img:nth-child(1) { --n: -2; z-index: 1; }
+.fan img:nth-child(2) { --n: -1; z-index: 2; }
+.fan img:nth-child(3) { --n: 0; z-index: 3; width: clamp(150px, 16vw, 240px); }
+.fan img:nth-child(4) { --n: 1; z-index: 2; }
+.fan img:nth-child(5) { --n: 2; z-index: 1; }
+.js .fan:not(.is-in) img { transform: translate(-50%, -50%) rotate(0deg); }
+
+.intro__strip {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter);
+  margin-top: 4rem; align-items: start;
+}
+.intro__strip .label { margin-bottom: 1.75rem; }
+.tech { display: flex; flex-wrap: wrap; gap: 0.75rem 2.25rem; align-items: baseline; }
+.tech li { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.05em; color: var(--text-muted); }
+.tech li:nth-child(even) { font-weight: 300; font-style: italic; }
+.stats { display: flex; gap: clamp(2rem, 5vw, 4rem); }
+.stats div { display: grid; gap: 0.5rem; max-width: 12rem; }
+.stats dd { order: -1; font-size: 3rem; font-weight: 500; letter-spacing: -0.05em; line-height: 1; color: var(--accent); }
+.stats dt { font-size: 0.6875rem; line-height: 1.2; color: var(--text-muted); }
+
+/* Contador com dígitos rolando */
+.roll { display: inline-flex; overflow: hidden; height: 1em; line-height: 1; }
+.roll__col { display: flex; flex-direction: column; transition: transform 1.8s var(--ease-out); transition-delay: var(--delay, 0ms); }
+.roll__col span { height: 1em; }
+
+@media (max-width: 860px) {
+  .intro { grid-template-columns: 1fr; min-height: 0; padding-top: 4rem; }
+  .intro__text { font-size: 1.375rem; max-width: none; }
+  .fan { margin-top: 3rem; height: 340px; }
+  .fan img { width: 120px; }
+  .fan img:nth-child(3) { width: 150px; }
+  .intro__strip { grid-template-columns: 1fr; gap: 3rem; }
+}
+[data-roll].is-in .roll__col { transform: translateY(calc(var(--digit) * -1em)); }

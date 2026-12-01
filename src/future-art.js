@@ -77,7 +77,24 @@ function scannerArt() {
   return root;
 }
 
-const ARTS = { maos: handArt, scanner: scannerArt };
+const NODES = [[120, 180], [260, 90], [260, 270], [400, 180], [540, 90], [540, 270], [640, 180]];
+const LINKS = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6], [1, 4], [2, 5]];
+
+function networkArt() {
+  const root = svg('svg', { viewBox: '0 0 760 360', role: 'presentation' });
+  for (const [a, b] of LINKS) {
+    const [x1, y1] = NODES[a];
+    const [x2, y2] = NODES[b];
+    root.append(svg('line', { x1, y1, x2, y2, class: 'art-link' }));
+  }
+  NODES.forEach(([x, y], i) => {
+    root.append(svg('rect', { x: x - 22, y: y - 16, width: 44, height: 32, rx: 6, class: 'art-node' }));
+    root.append(svg('circle', { cx: x - 10, cy: y + 6, r: 2.5, class: i % 2 ? 'art-dot--accent' : 'art-dot' }));
+  });
+  return root;
+}
+
+const ARTS = { maos: handArt, scanner: scannerArt, rede: networkArt };
 
 /** @param {string} kind */
 export function createFutureArt(kind) {

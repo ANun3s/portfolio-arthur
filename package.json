@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Portfólio de Arthur Nunes Freitas. Site estático em HTML, CSS e JavaScript, compatível com o GitHub Pages.",
   "scripts": {
-    "dev": "python3 -m http.server 4188 --bind 127.0.0.1",
+    "dev": "python3 scripts/serve.py 4188",
     "check": "node scripts/check.mjs",
     "build": "node scripts/check.mjs"
   }

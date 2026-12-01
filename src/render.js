@@ -1,94 +1,58 @@
-// Monta as seções de projetos a partir de src/data/conteudo.js.
-import { el, externalLink } from './dom.js';
+// Monta as seções a partir de src/data/conteudo.js. Todo texto entra por textContent.
+import { el } from './dom.js';
 import { createFutureArt } from './future-art.js';
 
-const pad = (n) => String(n).padStart(2, '0');
-
-function image(data, className, eager = false) {
-  if (!data?.src) return null;
-  const img = el('img', {
-    attrs: { src: data.src, alt: data.alt ?? '', loading: eager ? 'eager' : 'lazy', decoding: 'async' },
+function rollingNumber(value, suffix = '') {
+  const wrap = el('span', { attrs: { 'data-roll': '', 'aria-label': `${value}${suffix}` } });
+  String(value).split('').forEach((digit, i) => {
+    if (!/\d/.test(digit)) { wrap.append(el('span', { text: digit, attrs: { 'aria-hidden': 'true' } })); return; }
+    const col = el('span', { className: 'roll__col', attrs: { 'aria-hidden': 'true', 'data-digit': digit } });
+    for (let n = 0; n <= 9; n++) col.append(el('span', { text: String(n) }));
+    col.style.setProperty('--delay', `${i * 120}ms`);
+    col.style.setProperty('--digit', digit);
+    wrap.append(el('span', { className: 'roll', attrs: { 'aria-hidden': 'true' } }, [col]));
   });
-  return el('figure', { className: `work__frame ${className}` }, [img]);
+  if (suffix) wrap.append(el('span', { text: suffix, attrs: { 'aria-hidden': 'true' } }));
+  return wrap;
 }
 
-function renderMedia(projeto, isFeature) {
-  const { principal, secundaria, celular } = projeto.imagens ?? {};
-  const frames = isFeature
-    ? [image(principal, 'work__frame--main work__frame--browser'), image(secundaria, 'work__frame--side'), image(celular, 'work__frame--phone')]
-    : [image(principal, 'work__frame--browser')];
-  return el('div', { className: 'work__media' }, frames);
+function renderNumeros(root, numeros) {
+  root?.replaceChildren(...numeros.map((n) => el('div', {}, [
+    el('dt', { text: n.legenda }),
+    el('dd', {}, [rollingNumber(n.valor, n.sufixo)]),
+  ])));
 }
 
-function renderLinks(projeto) {
-  const links = el('div', { className: 'work__links' });
-  if (projeto.codigoPrivado) {
-    links.append(el('span', { className: 'badge-private mono', text: 'Código privado' }));
-  } else if (projeto.repositorio) {
-    links.append(externalLink(projeto.repositorio, 'Repositório ↗', 'btn btn--solid'));
-  }
-  if (projeto.site) links.append(externalLink(projeto.site, 'Ver site ↗', 'btn btn--ghost'));
-  return links;
-}
-
-function renderDestaque(projeto, index) {
-  const isFeature = index === 0;
-  const titleId = `work-${projeto.id}`;
-  const title = el('h3', { className: 'work__title', attrs: { id: titleId, 'data-split': '' } });
-  title.textContent = projeto.nome;
-
-  const info = el('div', { className: 'work__info' }, [
-    el('div', { attrs: { 'data-reveal': '' } }, [
-      el('p', { className: 'mono work__category', text: `${pad(index + 1)} · ${projeto.categoria}` }),
-      el('p', { className: 'mono work__status', text: projeto.status }),
+function renderServicos(list, media, servicos) {
+  if (!list || !media) return;
+  const frame = el('div', { className: 'services__frame' });
+  servicos.forEach((s, i) => {
+    const visual = s.imagem
+      ? el('img', { attrs: { src: s.imagem, alt: '', loading: 'lazy', decoding: 'async' } })
+      : createFutureArt(s.visual);
+    visual.classList.add(...(i === 0 ? ['is-current'] : []));
+    visual.dataset.service = String(i);
+    frame.append(visual);
+  });
+  media.replaceChildren(frame);
+  list.replaceChildren(...servicos.map((s, i) => el('li', { className: `service${i === 0 ? ' is-active' : ''}`, attrs: { 'data-reveal': '' } }, [
+    el('button', { className: 'service__btn', attrs: { type: 'button', 'aria-expanded': String(i === 0), 'data-service': String(i) } }, [
+      el('span', { className: 'service__name', text: s.nome }),
+      el('ul', { className: 'service__items' }, s.itens.map((item) => el('li', { text: item }))),
     ]),
-    el('div', { attrs: { 'data-reveal': '' } }, [
-      el('p', { className: 'work__summary', text: projeto.resumo }),
-      el('ul', { className: 'work__details' }, projeto.detalhes.map((d) => el('li', { text: d }))),
-      projeto.aviso ? el('p', { className: 'work__notice', text: projeto.aviso }) : null,
-    ]),
-    el('div', { className: 'work__side', attrs: { 'data-reveal': '' } }, [
-      el('ul', { className: 'work__stack', attrs: { 'aria-label': 'Tecnologias' } }, projeto.stack.map((s) => el('li', { text: s }))),
-      renderLinks(projeto),
-    ]),
-  ]);
-
-  return el('article', {
-    className: `work${isFeature ? ' work--feature' : ''}`,
-    attrs: { 'aria-labelledby': titleId, 'data-work': String(index + 1) },
-  }, [title, renderMedia(projeto, isFeature), info]);
-}
-
-function renderOutro(projeto) {
-  const href = projeto.site || projeto.repositorio;
-  const link = el('a', {
-    className: 'other__link',
-    attrs: { href, target: '_blank', rel: 'noopener', ...(projeto.imagem ? { 'data-preview-src': projeto.imagem } : {}) },
-  }, [
-    el('span', { className: 'other__name', text: projeto.nome }),
-    projeto.imagem
-      ? el('span', { className: 'other__thumb' }, [el('img', { attrs: { src: projeto.imagem, alt: '', loading: 'lazy', decoding: 'async' } })])
-      : null,
-    el('span', { className: 'other__desc', text: projeto.descricao }),
-    el('span', { className: 'other__meta' }, [
-      el('span', { className: 'other__arrow', text: '↗', attrs: { 'aria-hidden': 'true' } }),
-      el('span', { className: 'mono', text: projeto.stack.join(' · ') }),
-    ]),
-  ]);
-  return el('li', { className: 'other', attrs: { 'data-reveal': '' } }, [link]);
+  ])));
 }
 
 function renderFuturo(projeto, index, total) {
-  const art = el('div', { className: 'panel__art', attrs: { 'aria-hidden': 'true' } }, [createFutureArt(projeto.visual)]);
   return el('article', { className: 'panel', attrs: { 'aria-label': projeto.nome } }, [
     el('div', { className: 'panel__top' }, [
       el('p', { className: 'panel__section', text: 'Próximos passos' }),
-      el('p', { className: 'panel__count mono', text: `${index + 1} — ${total}` }),
+      el('p', { className: 'panel__count', text: `${index + 1} — ${total}` }),
     ]),
-    art,
+    el('div', { className: 'panel__art', attrs: { 'aria-hidden': 'true' } }, [createFutureArt(projeto.visual)]),
     el('div', { className: 'panel__bottom' }, [
       el('div', {}, [
-        el('p', { className: 'panel__label mono', text: `[ ${projeto.rotulo} ]` }),
+        el('p', { className: 'panel__label', text: `[ ${projeto.rotulo} ]` }),
         el('h3', { className: 'panel__name', text: projeto.nome }),
       ]),
       el('div', {}, [
@@ -99,20 +63,27 @@ function renderFuturo(projeto, index, total) {
   ]);
 }
 
+function renderPerguntas(root, perguntas) {
+  root?.replaceChildren(...perguntas.map((p, i) => {
+    const item = el('details', { className: 'faq__item' }, [
+      el('summary', { text: p.pergunta }),
+      el('p', { className: 'faq__answer', text: p.resposta }),
+    ]);
+    if (i === 0) item.open = true;
+    return item;
+  }));
+}
+
 /**
- * Preenche as seções dinâmicas.
- * @param {{ destaques: object[], outros: object[], futuros: object[] }} conteudo
+ * Preenche as seções dinâmicas (exceto o carrossel, em works-carousel.js).
+ * @param {Record<string, any>} c conteúdo exportado por conteudo.js
  */
-export function renderContent({ destaques, outros, futuros }) {
-  const destaquesRoot = document.querySelector('[data-destaques]');
-  const outrosRoot = document.querySelector('[data-outros]');
-  const futurosRoot = document.querySelector('[data-futuros]');
-
-  destaquesRoot?.replaceChildren(...destaques.map(renderDestaque));
-  outrosRoot?.replaceChildren(...outros.map(renderOutro));
-  futurosRoot?.replaceChildren(...futuros.map((f, i) => renderFuturo(f, i, futuros.length)));
-
-  const total = document.querySelector('[data-work-total]');
-  if (total) total.textContent = String(destaques.length);
-  if (outros.length === 0) document.getElementById('outros')?.remove();
+export function renderContent(c) {
+  const $ = (sel) => document.querySelector(sel);
+  $('[data-tecnologias]')?.replaceChildren(...c.tecnologias.map((t) => el('li', { text: t })));
+  renderNumeros($('[data-numeros]'), c.numeros);
+  renderServicos($('[data-servicos]'), $('[data-servicos-media]'), c.servicos);
+  $('[data-futuros]')?.replaceChildren(...c.futuros.map((f, i) => renderFuturo(f, i, c.futuros.length)));
+  renderPerguntas($('[data-perguntas]'), c.perguntas);
+  $('[data-passos]')?.replaceChildren(...c.passos.map((p) => el('li', { text: p })));
 }

@@ -1,19 +1,23 @@
 // Ponto de entrada: preenche o conteúdo e liga as interações.
-import { perfil, destaques, outros, futuros } from './data/conteudo.js';
+import * as conteudo from './data/conteudo.js';
 import { renderContent } from './render.js';
 import { splitTitles } from './split-text.js';
 import { initFitText } from './fit-text.js';
 import { initReveal } from './reveal.js';
 import { initHeader } from './header.js';
 import { initPixelOrb } from './pixel-orb.js';
-import { initPreview } from './preview.js';
-import { initWorksCounter } from './works-counter.js';
+import { buildSlides, initWorksCarousel } from './works-carousel.js';
+import { initServices } from './services.js';
+import { initClock } from './clock.js';
+
+const { perfil, destaques, outros } = conteudo;
 
 function applyProfileLinks() {
   document.querySelectorAll('[data-github]').forEach((a) => a.setAttribute('href', perfil.github));
   document.querySelectorAll('[data-email]').forEach((a) => {
-    if (perfil.email) a.setAttribute('href', `mailto:${perfil.email}`);
-    else a.remove();
+    if (!perfil.email) { a.closest('p')?.remove(); return; }
+    a.setAttribute('href', `mailto:${perfil.email}`);
+    if (a.hasAttribute('data-email-text')) a.textContent = perfil.email;
   });
   const year = String(new Date().getFullYear());
   document.querySelectorAll('[data-year]').forEach((n) => { n.textContent = year; });
@@ -29,10 +33,11 @@ function safely(name, fn) {
   }
 }
 
-safely('conteúdo', () => { applyProfileLinks(); renderContent({ destaques, outros, futuros }); });
-safely('títulos', () => { splitTitles(); initFitText('.hero__name, .footer__name'); });
+safely('conteúdo', () => { applyProfileLinks(); renderContent(conteudo); });
+safely('carrossel', () => initWorksCarousel(buildSlides(destaques, outros)));
+safely('títulos', () => { splitTitles(); initFitText('.hero__name, .process__title'); });
 safely('cabeçalho', initHeader);
 safely('revelação', initReveal);
-safely('esfera', () => initPixelOrb(document.querySelector('[data-pixel-orb]')));
-safely('prévia', initPreview);
-safely('contador', initWorksCounter);
+safely('esferas', () => document.querySelectorAll('[data-pixel-orb]').forEach(initPixelOrb));
+safely('serviços', initServices);
+safely('relógio', () => initClock(perfil.fuso));

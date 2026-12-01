@@ -14,7 +14,8 @@
   --accent-ink: #04101f;
 
   --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --black: #02050d;
 
   --text-xs: 0.6875rem;
   --text-sm: 0.875rem;

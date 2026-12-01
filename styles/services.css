@@ -1,0 +1,42 @@
+/* O que eu faço: frase de abertura e lista grande com imagem que acompanha o item ativo. */
+.services { padding: 6rem 0 0.25rem; }
+.services__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; padding: 0 var(--gutter) 0 0; }
+.pixel-orb--small { width: clamp(90px, 10vw, 150px); margin-left: -2.5vw; }
+.services__intro { font-size: 1.75rem; font-weight: 200; line-height: 1; letter-spacing: -0.05em; max-width: 19ch; }
+
+.services__body { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); margin-top: 3rem; }
+.services__list { border-top: 1px solid var(--line); }
+.service { border-bottom: 1px solid var(--line); }
+.service__btn {
+  display: block; width: 100%; padding: 1.1rem var(--gutter); background: none; border: 0; text-align: left; cursor: pointer;
+}
+.service__name {
+  display: block; font-size: clamp(2.25rem, 1rem + 3.5vw, 4rem); font-weight: 300; letter-spacing: -0.05em; line-height: 1.05; color: var(--accent);
+  transition: font-weight 400ms var(--ease-out), transform 600ms var(--ease-out);
+}
+.service.is-active .service__name { font-weight: 700; }
+.service__items { display: flex; flex-wrap: wrap; gap: 0.4rem; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 600ms var(--ease-out), opacity 400ms ease, margin 600ms var(--ease-out); }
+.service.is-active .service__items { max-height: 6rem; opacity: 1; margin-top: 0.75rem; }
+.service__items li { padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font-size: 0.8125rem; }
+
+.services__media { position: relative; padding: 0 var(--gutter); }
+.services__frame {
+  position: sticky; top: calc(var(--header-h) + 1rem);
+  aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); border: 1px solid var(--line-strong);
+}
+.services__frame > * {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left;
+  opacity: 0; transform: scale(1.06); transition: opacity 500ms ease, transform 900ms var(--ease-out);
+}
+.services__frame > .is-current { opacity: 1; transform: none; }
+.services__frame svg { padding: 12%; background: var(--surface); }
+
+@media (max-width: 860px) {
+  .services { padding-top: 4rem; }
+  .services__top { grid-template-columns: auto 1fr; gap: 1rem; padding-left: var(--gutter); }
+  .pixel-orb--small { margin-left: 0; width: 80px; }
+  .services__intro { font-size: 1.25rem; }
+  .services__body { grid-template-columns: 1fr; }
+  .services__media { order: -1; margin-bottom: 1.5rem; }
+  .services__frame { position: relative; top: 0; aspect-ratio: 16 / 9; }
+}
